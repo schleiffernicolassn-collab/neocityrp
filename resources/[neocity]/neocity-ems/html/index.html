@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Neocity EMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Menu EMS F6 -->
+<div id="menu" class="hidden">
+  <div class="header">
+    <div class="cross">✚</div>
+    <div>
+      <div class="title">NEOCITY EMS</div>
+      <div id="subtitle" class="subtitle">Paramedic</div>
+    </div>
+    <button id="closeBtn" class="close">✕</button>
+  </div>
+
+  <div id="dutyBar" class="duty off">Hors service</div>
+
+  <div class="tabs">
+    <button data-tab="actions" class="tab active">Actions</button>
+    <button data-tab="appels" class="tab">Appels</button>
+    <button data-tab="garage" class="tab">Garage</button>
+    <button data-tab="vestiaire" class="tab">Tenue</button>
+    <button data-tab="service" class="tab">Service</button>
+    <button data-tab="boss" class="tab" id="bossTab">Chef</button>
+  </div>
+
+  <div class="content">
+    <!-- Actions -->
+    <section id="tab-actions" class="panel active">
+      <button class="btn primary" data-action="heal">🩹 Soigner le patient proche</button>
+      <button class="btn primary" data-action="revive">⚡ Réanimer le patient proche</button>
+      <button class="btn" data-action="carry" id="carryBtn">🤲 Porter / poser le patient</button>
+      <button class="btn" data-action="putInVehicle">🚑 Mettre le patient en véhicule</button>
+      <button class="btn" data-action="takeOutVehicle">⬇️ Sortir le patient du véhicule</button>
+
+      <h3>Facturer le patient proche</h3>
+      <div id="presets" class="row"></div>
+      <div class="row">
+        <input id="billAmount" type="number" min="1" placeholder="Montant libre ($)">
+        <button class="btn small" id="billCustom">Facturer</button>
+      </div>
+      <p class="hint">Le patient doit accepter la facture (touche Y).</p>
+
+      <h3>Annonce EMS</h3>
+      <div class="row">
+        <input id="announceMsg" type="text" maxlength="180" placeholder="Message à tous les joueurs">
+        <button class="btn small" id="announceBtn">Envoyer</button>
+      </div>
+    </section>
+
+    <!-- Appels -->
+    <section id="tab-appels" class="panel">
+      <div id="callsList"></div>
+      <p class="hint">Astuce : touche Y pour accepter le dernier appel sans ouvrir le menu.</p>
+    </section>
+
+    <!-- Garage -->
+    <section id="tab-garage" class="panel">
+      <div id="vehiclesList"></div>
+      <button class="btn danger" data-action="returnVehicle">🅿️ Ranger le véhicule de service</button>
+      <p class="hint">Sortie et retour au garage de l'hôpital Pillbox.</p>
+    </section>
+
+    <!-- Vestiaire -->
+    <section id="tab-vestiaire" class="panel">
+      <button class="btn" data-action="outfit" data-outfit="ems">🦺 Tenue EMS</button>
+      <button class="btn" data-action="outfit" data-outfit="medecin">🥼 Tenue médecin</button>
+      <button class="btn" data-action="outfit" data-outfit="civil">👕 Tenue civile</button>
+      <button class="btn primary" data-action="pharmacy">💊 Récupérer du matériel (pharmacie)</button>
+      <p class="hint">La pharmacie se trouve au point blanc à l'hôpital.</p>
+    </section>
+
+    <!-- Service -->
+    <section id="tab-service" class="panel">
+      <button class="btn primary" data-action="duty">🟢 Prendre / quitter le service</button>
+      <p class="hint">Le service se prend au point vert de l'hôpital. Seuls les EMS en service reçoivent les appels.</p>
+      <h3>EMS en service</h3>
+      <div id="dutyList"></div>
+      <button class="btn small" data-action="refreshDuty">Actualiser</button>
+    </section>
+
+    <!-- Boss -->
+    <section id="tab-boss" class="panel">
+      <h3>Gestion du personnel (joueur proche)</h3>
+      <button class="btn" data-action="boss" data-boss="hire">➕ Recruter</button>
+      <button class="btn" data-action="boss" data-boss="promote">⬆️ Promouvoir</button>
+      <button class="btn" data-action="boss" data-boss="demote">⬇️ Rétrograder</button>
+      <button class="btn danger" data-action="boss" data-boss="fire">❌ Licencier</button>
+      <h3>Coffre société</h3>
+      <div class="row">
+        <input id="societyAmount" type="number" min="1" placeholder="Montant ($)">
+      </div>
+      <div class="row">
+        <button class="btn small" id="societyDeposit">Déposer</button>
+        <button class="btn small" id="societyWithdraw">Retirer</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Barre de progression soin / réanimation -->
+<div id="progress" class="hidden">
+  <div id="progressLabel">Soin en cours...</div>
+  <div class="progressTrack"><div id="progressBar"></div></div>
+</div>
+
+<!-- Facture reçue -->
+<div id="bill" class="hidden">
+  <div class="billTitle">🧾 Facture EMS</div>
+  <div id="billText"></div>
+  <div id="billKeys"></div>
+  <div class="row billBtns">
+    <button class="btn small primary" id="billAccept">Accepter et payer</button>
+    <button class="btn small danger" id="billRefuse">Refuser</button>
+  </div>
+</div>
+
+<!-- Écran de mort -->
+<div id="death" class="hidden">
+  <div class="deathBox">
+    <div class="deathTitle">TU ES INCONSCIENT</div>
+    <div id="deathInfo">Les EMS peuvent te réanimer.</div>
+    <div id="deathTimer">--:--</div>
+    <button id="deathCallBtn" class="btn primary big">🚑 Appeler les EMS</button>
+    <button id="deathRespawnBtn" class="btn danger big" disabled>🏥 Réapparaître à l'hôpital</button>
+    <div class="hint light">Le respawn coûte des frais d'hôpital. Attends les EMS si possible.</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

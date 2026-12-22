@@ -1,0 +1,2 @@
+Les vehicules ranges sont sauvegardes ici dans parkings.json (cree automatiquement).
+Ne supprime pas ce dossier.

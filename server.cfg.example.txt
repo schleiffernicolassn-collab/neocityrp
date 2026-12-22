@@ -1,0 +1,34 @@
+============================================================
+NEOCITY - LIGNES A AJOUTER DANS TON server.cfg
+============================================================
+NE REMPLACE PAS ton server.cfg par ce fichier : copie seulement
+les lignes ci-dessous dans TON server.cfg, APRES les lignes qui
+demarrent ESX (es_extended). Ne partage jamais ton vrai
+server.cfg : il contient ta cle de licence et ton mot de passe
+de base de donnees.
+
+# --- Base Neocity ---
+ensure neocity-core
+ensure neocity_jobspawns
+ensure neocity-ems
+ensure neocity-police
+ensure neocity-batiments
+ensure neocity-parkings
+ensure neocity-bots
+
+# --- Permissions admin Neocity (remplace group.admin si besoin) ---
+add_ace group.admin neocity.admin allow
+add_ace group.admin neocity.batiments allow
+add_ace group.admin neocity.setgarage allow
+
+============================================================
+IMPORTANT - DOUBLONS A RETIRER
+============================================================
+Si tu as deja ces anciennes ressources, retire leurs lignes
+"ensure" (ou supprime leurs dossiers), sinon deux scripts vont
+se battre sur les memes points :
+  - neocity-paramedic   (remplace par neocity-ems)
+  - esx_ambulancejob    (remplace par neocity-ems)
+  - esx_policejob       (remplace par neocity-police)
+  - un ancien script de parking/garage public si tu en as un
+    (remplace par neocity-parkings)

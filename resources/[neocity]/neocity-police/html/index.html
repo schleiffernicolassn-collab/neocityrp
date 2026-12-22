@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Neocity Police</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="menu" class="hidden">
+  <div class="head">
+    <div>
+      <div id="title">Police</div>
+      <div id="subtitle"></div>
+    </div>
+    <button id="closeBtn" title="Fermer (Echap)">✕</button>
+  </div>
+  <div id="buttons"></div>
+  <div id="amountRow" class="row hidden">
+    <input id="amount" type="number" min="1" placeholder="Montant $">
+  </div>
+  <div id="messageRow" class="row hidden">
+    <input id="message" type="text" maxlength="180" placeholder="Message d'annonce...">
+  </div>
+  <div class="hint">Echap pour fermer</div>
+</div>
+<div id="fine" class="hidden">
+  <div id="fineText"></div>
+  <div id="fineKeys"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
