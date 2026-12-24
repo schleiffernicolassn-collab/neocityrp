@@ -25,10 +25,22 @@ INSERT IGNORE INTO `job_grades` (`job_name`, `grade`, `name`, `label`, `salary`,
 ('police', 2, 'sergent',   'Sergent',         500, '{}', '{}'),
 ('police', 3, 'chef',      'Chef de police',  700, '{}', '{}');
 
--- Grades Pompiers + Mecano (garages via neocity_jobspawns)
+-- Grades Pompiers (0 a 3, neocity-pompiers)
+-- ON DUPLICATE KEY UPDATE : si l'ancien grade 1 "Chef de caserne"
+-- existe deja, il devient Caporal et le chef passe au grade 3,
+-- sans doublon. Pense a remettre grade 3 a ton chef de caserne.
+INSERT INTO `job_grades` (`job_name`, `grade`, `name`, `label`, `salary`, `skin_male`, `skin_female`) VALUES
+('firefighter', 0, 'pompier', 'Pompier',         200, '{}', '{}'),
+('firefighter', 1, 'caporal', 'Caporal',         350, '{}', '{}'),
+('firefighter', 2, 'sergent', 'Sergent',         500, '{}', '{}'),
+('firefighter', 3, 'chef',    'Chef de caserne', 700, '{}', '{}')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `label` = VALUES(`label`),
+    `salary` = VALUES(`salary`);
+
+-- Grades Mecano (garage via neocity_jobspawns)
 INSERT IGNORE INTO `job_grades` (`job_name`, `grade`, `name`, `label`, `salary`, `skin_male`, `skin_female`) VALUES
-('firefighter', 0, 'pompier', 'Pompier',     200, '{}', '{}'),
-('firefighter', 1, 'chef',    'Chef de caserne', 400, '{}', '{}'),
 ('mechanic',    0, 'mecano',  'Mécanicien',  200, '{}', '{}'),
 ('mechanic',    1, 'chef',    'Chef d''atelier', 400, '{}', '{}');
 
@@ -37,7 +49,8 @@ INSERT IGNORE INTO `job_grades` (`job_name`, `grade`, `name`, `label`, `salary`,
 -- directement au joueur qui facture / met l'amende.
 INSERT IGNORE INTO `addon_account` (`name`, `label`, `shared`) VALUES
 ('society_ambulance', 'EMS', 1),
-('society_police', 'Police', 1);
+('society_police', 'Police', 1),
+('society_firefighter', 'Pompiers', 1);
 
 -- Items de la pharmacie EMS
 INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES

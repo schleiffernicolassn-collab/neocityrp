@@ -12,6 +12,7 @@ ensure neocity-core
 ensure neocity_jobspawns
 ensure neocity-ems
 ensure neocity-police
+ensure neocity-pompiers
 ensure neocity-batiments
 ensure neocity-parkings
 ensure neocity-bots
@@ -30,5 +31,8 @@ se battre sur les memes points :
   - neocity-paramedic   (remplace par neocity-ems)
   - esx_ambulancejob    (remplace par neocity-ems)
   - esx_policejob       (remplace par neocity-police)
+  - un ancien script pompier/firefighter si tu en as un
+    (remplace par neocity-pompiers ; le garage pompier de
+    neocity_jobspawns est deja desactive via son config.lua)
   - un ancien script de parking/garage public si tu en as un
     (remplace par neocity-parkings)

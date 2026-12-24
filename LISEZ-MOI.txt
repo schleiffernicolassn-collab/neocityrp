@@ -6,13 +6,20 @@ CE QUE CONTIENT CE DOSSIER
 --------------------------
 resources/[neocity]/
   neocity-core       Base : bienvenue, aide /neocity, /tpneocity (admin)
-  neocity_jobspawns  Spawns + garages pompiers/mecano, /spawnmetier
+  neocity_jobspawns  Spawns + garage mecano, /spawnmetier
+                     (garages EMS/police/pompiers geres par leurs
+                     ressources dediees, voir GarageHandledElsewhere)
   neocity-ems        Job EMS complet : service, vestiaire, garage,
                      pharmacie, appels /ems, soins, reanimation,
                      factures 500 a 5000$, boss, mort/respawn
   neocity-police     Job police complet : service, vestiaire,
                      armurerie, garage, menu F6 (menottes, escorte,
                      fouille, identite), amendes, appels /police, boss
+  neocity-pompiers   Job pompier complet : caserne (decor props,
+                     sans MLO), service, vestiaire par grade,
+                     equipement (extincteur, lampe, hache), garage
+                     par grade, menu F6 (cones), appels /pompiers
+                     et /18, chef de caserne
   neocity-batiments  Batiments : interieurs GTA d'origine charges
                      (hopital Pillbox, commissariat Mission Row),
                      decor EMS/police/pompiers/mecano, blips
@@ -51,7 +58,8 @@ INSTALLATION (pas a pas)
 5. Importe sql/neocity.sql dans ta base de donnees
    (phpMyAdmin ou HeidiSQL). Une seule fois.
 6. Retire les doublons si tu les as : neocity-paramedic,
-   esx_ambulancejob, esx_policejob (voir server.cfg.example.txt).
+   esx_ambulancejob, esx_policejob, ancien script pompier
+   (voir server.cfg.example.txt).
 7. Redemarre ton serveur.
 
 PREMIER TEST EN JEU
@@ -66,8 +74,10 @@ PREMIER TEST EN JEU
   touche F6 : le menu EMS doit s'ouvrir.
 - Mets-toi job police, va au commissariat, service (E), F6 :
   menu police. Garage et armurerie sont marques au sol.
-- /ems test et /police test depuis un autre personnage pour
-  verifier les appels.
+- Mets-toi job firefighter, va a la caserne, service (E), F6 :
+  menu pompier. Garage et equipement sont marques au sol.
+- /ems test, /police test et /18 test depuis un autre personnage
+  pour verifier les appels.
 
 SI QUELQUE CHOSE NE S'AFFICHE PAS
 ---------------------------------
@@ -75,6 +85,7 @@ Tape la commande de diagnostic du script concerne et envoie-moi
 le resultat + une capture de la console serveur et du F8 :
   EMS       /emsdebug
   Police    /policedebug
+  Pompiers  /pompiersdebug
   Parkings  /parkingdebug
   Bots      /botsdebug
   Batiments /batimentdebug
@@ -85,7 +96,8 @@ POSITIONS A AJUSTER
 Les positions des points (service, vestiaire, voituriers, bots...)
 sont des positions de depart. Pour les deplacer : place-toi a
 l'endroit voulu en jeu, tape /emscoords, /policecoords,
-/parkingcoords ou /botscoords, et copie la ligne affichee dans le
+/pompierscoords, /parkingcoords ou /botscoords, et copie la ligne
+affichee dans le
 config.lua du script concerne. Envoie-moi la ligne si tu veux que
 je le fasse pour toi.
 

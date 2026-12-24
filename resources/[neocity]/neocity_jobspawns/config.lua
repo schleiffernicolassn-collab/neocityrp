@@ -42,14 +42,16 @@ Config.JobAliases = {
 }
 
 -- Métiers dont le garage est géré par une autre ressource : neocity-ems
--- possède le garage ambulance et neocity-police le garage police (mêmes
--- coordonnées, touche E, véhicules par grade). On désactive donc blip +
--- marqueur + menu garage pour ces deux métiers dans CETTE ressource afin
--- d'éviter deux menus sur le même point. /spawnmetier reste actif.
+-- possède le garage ambulance, neocity-police le garage police et
+-- neocity-pompiers le garage caserne (mêmes coordonnées, touche E,
+-- véhicules par grade). On désactive donc blip + marqueur + menu garage
+-- pour ces métiers dans CETTE ressource afin d'éviter deux menus sur le
+-- même point. /spawnmetier reste actif.
 -- Mets un métier à false si tu retires sa ressource dédiée.
 Config.GarageHandledElsewhere = {
     ambulance = true,
-    police = true
+    police = true,
+    firefighter = true -- garage géré par neocity-pompiers
 }
 
 Config.Blips = {
